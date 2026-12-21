@@ -48,3 +48,7 @@ The application uses a simple data model with meaningful identifiers:
    - Grade level
 
 All data is stored in memory, which means data will be reset when the server restarts.
+
+## Registration check
+
+Select an activity and try signing up twice with the same student email. The second request should leave the participant count unchanged and explain that the student is already enrolled.
