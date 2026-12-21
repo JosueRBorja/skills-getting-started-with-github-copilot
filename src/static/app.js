@@ -11,7 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const activities = await response.json();
 
       // Clear loading message
-      activitiesList.innerHTML = "";
+      activitiesList.replaceChildren();
+      activitySelect.options.length = 1;
 
       // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
@@ -28,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         const title = document.createElement("h5");
-        title.className = "roster-heading";
         title.textContent = "Participants (" + details.participants.length + ")";
         const roster = document.createElement("ul");
         roster.className = "roster";
@@ -36,6 +36,24 @@ document.addEventListener("DOMContentLoaded", () => {
         for (const email of details.participants) {
           const row = document.createElement("li");
           row.textContent = email;
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", "Unregister " + email + " from " + name);
+          remove.onclick = async () => {
+            remove.disabled = true;
+            try {
+              const url = "/activities/" + encodeURIComponent(name) + "/signup?" + new URLSearchParams({ email });
+              const response = await fetch(url, { method: "DELETE" });
+              if (!response.ok) throw new Error("Could not unregister participant");
+              await fetchActivities();
+            } catch {
+              remove.disabled = false;
+              messageDiv.textContent = "Unable to unregister. Please try again.";
+              messageDiv.className = "error";
+            }
+          };
+          row.appendChild(remove);
           roster.appendChild(row);
         }
         activityCard.append(title, roster);
@@ -79,6 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
         messageDiv.textContent = result.message;
         messageDiv.className = "success";
         signupForm.reset();
+        await fetchActivities();
       } else {
         messageDiv.textContent = result.detail || "An error occurred";
         messageDiv.className = "error";

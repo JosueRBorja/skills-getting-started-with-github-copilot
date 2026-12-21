@@ -145,3 +145,5 @@ footer {
 
 .roster { list-style: none; padding: 0; }
 .roster li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; overflow-wrap: anywhere; padding: .4rem 0; border-bottom: 1px solid #ddd; }
+.roster button { width: 2rem; flex: none; padding: .25rem; color: #922; background: #fff1f1; font-size: 1.25rem; }
+.roster button:hover { background: #ffdddd; }
