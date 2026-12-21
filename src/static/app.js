@@ -27,6 +27,21 @@ document.addEventListener("DOMContentLoaded", () => {
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
         `;
 
+        const title = document.createElement("h5");
+        title.textContent = "Participants (" + details.participants.length + ")";
+        const roster = document.createElement("ul");
+        roster.className = "roster";
+        for (const email of details.participants) {
+          const row = document.createElement("li");
+          row.textContent = email;
+          roster.appendChild(row);
+        }
+        activityCard.append(title, roster);
+        if (!roster.childElementCount) {
+          const empty = document.createElement("small");
+          empty.textContent = "Be the first to sign up!";
+          activityCard.appendChild(empty);
+        }
         activitiesList.appendChild(activityCard);
 
         // Add option to select dropdown
