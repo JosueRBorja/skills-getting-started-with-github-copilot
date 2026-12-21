@@ -1,5 +1,9 @@
 # Getting Started with GitHub Copilot
 
+`github-skills` · `github-copilot` · `python`
+
+> Contrasta cada sugerencia con el comportamiento esperado y las pruebas del proyecto antes de incorporarla.
+
 <img src="https://octodex.github.com/images/Professortocat_v2.png" align="right" height="200px" />
 
 Hey JosueRBorja!
