@@ -142,3 +142,6 @@ footer {
   padding: 20px;
   color: #666;
 }
+
+.roster { list-style: none; padding: 0; }
+.roster li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; overflow-wrap: anywhere; padding: .4rem 0; border-bottom: 1px solid #ddd; }

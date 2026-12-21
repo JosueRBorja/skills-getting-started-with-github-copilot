@@ -28,9 +28,11 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         const title = document.createElement("h5");
+        title.className = "roster-heading";
         title.textContent = "Participants (" + details.participants.length + ")";
         const roster = document.createElement("ul");
         roster.className = "roster";
+        roster.setAttribute("aria-label", "Participants in " + name);
         for (const email of details.participants) {
           const row = document.createElement("li");
           row.textContent = email;
